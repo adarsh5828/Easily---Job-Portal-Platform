@@ -1,0 +1,53 @@
+<% if(errorMessage){%>
+    <div class="alert alert-danger" role="alert">
+        <%= errorMessage %>
+    </div>
+<% }%>
+
+<div class="container">
+    <div class="job-card">
+        <h1 class="text-center">Update Job</h1>
+    <form action="/jobs/<%= job.id %>/?_method=PUT" method="post">
+        <input type="hidden" name="id" class="form-control" value="<%= job.id %>">
+        <select class="form-select mb-3" name="jobcategory" id="category">
+            <option disabled <%= !job.jobcategory?"selected": "" %>>select category</option>
+            <option value="Tech" <%= job.jobcategory === "Tech" ? "selected" : "" %>> Tech</option>
+            <option value="Non Tech" <%= job.jobcategory === "Non Tech" ? "selected" : "" %> >Non Tech</option>
+        </select>
+        <select class="form-select mb-3" name="jobdesignation" id="jobdesignation">
+            <option disabled <%= !job.jobdesignation ? "selected":"" %>>select designation</option>
+            <option value="HR" <%= job.jobdesignation === "HR"?"selected": "" %> >HR</option>
+            <option value="SDE" <%= job.jobdesignation === "SDE"?"selected": "" %>>SDE</option>
+            <option value="MERN Stack Developer" <%= job.jobdesignation === "MERN Stack Developer"?"selected": "" %>>MERN Stack Developer</option>
+            <option value="MEAN Stack Developer" <%= job.jobdesignation === "MEAN Stack Developer"?"selected": "" %>>MEAN Stack Developer</option>
+            <option value="Full Stack Developer" <%= job.jobdesignation === "Full Stack Developer"?"selected": "" %>>Full Stack Developer</option>
+        </select>
+        <label for="joblocation">Enter job Location</label>
+        <input type="text" name="joblocation" id="joblocation" class="form-control mb-3" value="<%= job.joblocation %>">
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="comapnyname">Company Name</span>
+            <input type="text" class="form-control" name="companyname" placeholder="Company Name" value="<%= job.companyname %>">
+        </div>
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" name="salary" placeholder="Enter Salary" value="<%= job.salary %>">
+            <span class="input-group-text">Total Positions</span>
+            <input type="number" class="form-control" name="numberofopenings" placeholder="total no of openings" value="<%= job.numberofopenings %>">
+        </div>
+        <div class="input-group mb-3">
+            <select class="form-select" name="skillsrequired" multiple size="4">
+                <option disabled <%= !job.skillsrequired ? "selected":"" %>>select skills required for this job</option>
+                <option value="React" <%= job.skillsrequired === "React"?"selected": "" %>>React</option>
+                <option value="NodeJS" <%= job.skillsrequired === "NodeJS"?"selected": "" %>>NodeJS</option>
+                <option value="Angular" <%= job.skillsrequired === "Angular"?"selected": "" %>>Angular</option>
+                <option value="MongoDB" <%= job.skillsrequired === "MongoDB"?"selected": "" %>>MongoDB</option>
+                <option value="SQL" <%= job.skillsrequired === "SQL"?"selected": "" %>>SQL</option>
+                <option value="Express" <%= job.skillsrequired === "Express"?"selected": "" %>>Express</option>
+                <option value="DSA" <%= job.skillsrequired === "DSA"?"selected": "" %>>DSA</option>
+            </select>
+            <span class="input-group-text">Apply By</span>
+            <input type="date" class="form-control" name="jobposted" value="<%= job.jobposted %>" required>
+        </div>
+        <button type="submit" class="btn btn-success" style="width: 100%;">Update</button>
+    </form>
+    </div>
+</div>

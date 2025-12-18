@@ -1,0 +1,93 @@
+<% if(errorMessage){%>
+    <div class="alert alert-danger" role="alert">
+        <%= errorMessage %>
+    </div>
+<% }%>
+
+
+
+<div class="container">
+    <div class="job-card">
+        <h1 class="display-6"><span><%= job.jobcategory %> <span class="fs-4 fw-bold" style="color: #27a39d;"><%= job.jobdesignation %></span></span> 
+            opportunity in <span class="fw-bold"><%= job.joblocation %></span> at
+             <span class="fw-bold text-primary "><%= job.companyname %></span>
+        </h1>
+        <div class="update_delete_box">
+            <span class="text-secondary">Actively Hiring</span>
+            <span style="cursor: pointer;">
+                
+                <a href="/jobs/<%= job.id %>/update" style="text-decoration: none;">
+                    <i class="fa-solid fa-pencil"></i>
+                </a>
+            </span>
+            <a href="/jobs/<%= job.id %>/update">
+            </a>
+            <span>
+                
+            </span>
+            <button onclick="deleteJob('<%= job.id%>')" style="border:none; background-color: inherit;">
+                <i class="fa-solid fa-trash-arrow-up" style="color: #ff0000;"></i>
+            </button>
+        </div>
+        <div class="card-body mt-3">
+            <p class="text-primary"><%= job.companyname %></p>
+            <p class="card-text"><%= job.jobcategory %> <span class="fs-4 fw-bold" style="color: #27a39d;"><%= job.jobdesignation %></span> </p>
+            <ul type="none"> 
+                <li>
+                    <i class="fa-solid fa-location-dot"></i> &nbsp;<%= job.joblocation %>
+                </li>
+                <li>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>&nbsp; <%= job.salary %>lpa
+                </li>
+                <li>
+                    <i class="fa-solid fa-hourglass-end"></i>&nbsp; Apply By <%= job.applyby %> May 2025
+                </li>
+                <li>
+                    <i class="fa-solid fa-signal"></i>&nbsp; Number of opening: <%= job.numberofopenings %>
+                </li>
+                <li>
+                    <a href="/job/<%=job.id %>/applicants" style="text-decoration: none; color: red;">
+                        <i class="fa-solid fa-users"></i>&nbsp; Applicants: <%= job.applicants.length %>
+                    </a>
+                </li>
+            </ul>
+            <!-- need to work for skills required same as job-card -->
+            <%job.skillsrequired.forEach(skill=>{%>
+                <button class="btn btn-outline-dark m-1">
+                  <%= skill %> 
+                </button>
+            <% })%>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4" id="applyBtn">Apply Now</button>
+        <hr>
+        <div class="card-footer mt-4">
+            <button class="btn btn-success" disabled>Posted:<%= job.jobposted %></button>
+        </div>
+    </div>
+</div>
+
+
+<div class="form-modal animate__animated animate__slideInDown" id="apply-form">
+    <h1 class="fw-bolder text-white">Apply for a job</h1>
+    <span class="close-btn" id="close-apply-btn"><i class="fa-solid fa-xmark" style="color: #ffffff;"></i></span>
+    <form action="/job/<%= job.id %>/applicants" method="post" enctype="multipart/form-data">
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="name">Name</span>
+            <input type="text" class="form-control" name="name" placeholder="Enter Your Name">
+        </div>
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="email">Email</span>
+            <input type="email" class="form-control" name="email" placeholder="Enter Email">
+        </div>
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="contact">Contact</span>
+            <input type="number" class="form-control" name="contact" placeholder="Enter Contact">
+        </div>
+        <div class="input-group mb-3">
+            <!-- <span class="input-group-text" id="resumePath">Upload Resume</span> -->
+            <input type="file" class="form-control" name="resumePath" placeholder="Upload resume">         
+        </div>
+        <button type="submit" class="btn btn-primary">Apply Now</button>
+    </form>
+</div>

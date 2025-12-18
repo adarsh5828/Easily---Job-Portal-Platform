@@ -1,0 +1,31 @@
+<div class="container">
+    <table class="table" style="width: 100%;">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% applicants.forEach(applicant => { %>
+                <tr>
+                    <td><%= applicant.applicantid %></td>
+                    <td><%= applicant.name %></td>
+                    <td><%= applicant.email %></td>
+                    <td><%= applicant.contact %></td>
+                    <td>
+                        
+                        <% if(applicant.resumePath){ %>
+                            <a href="<%= applicant.resumePath %>" class="btn btn-primary" download>View</a>
+                        <% }else{ %>
+                            
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %> 
+        </tbody>
+    </table>
+</div>

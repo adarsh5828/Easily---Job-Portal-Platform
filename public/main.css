@@ -1,0 +1,72 @@
+body{
+    background-image: url('/images/home.jpg');
+   background-color: #222222 !important;
+   background-attachment: fixed;
+   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: 0% 18%;
+}
+
+nav{
+    background: #3D90D7 !important;
+}
+
+.register-form-modal{
+    display: none;
+    position: absolute;
+    top: 30%;
+    width: 30%;
+    background-color: #222121;
+    padding: 20px;
+    left: 32%;
+    border-radius: 10px;
+    filter: brightness(1);
+    color: white;
+}
+
+.form-modal{
+    display: none;
+    position: absolute;
+    top: 30%;
+    width: 30%;
+    background-color: #222121;
+    padding: 20px;
+    left: 32%;
+    border-radius: 10px;
+    filter: brightness(1);
+}
+
+.close-btn{
+    float: right;
+    cursor: pointer;
+}
+.animation-color{
+    color: #833AB4;
+}
+.card-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card{
+    background-color: black !important;
+    color: white !important;
+    box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
+}
+.card-title{
+    color: burlywood !important;
+}
+
+.card-body .card-link a{
+    color: white !important;
+    text-decoration: none;
+}
+
+.job-card{
+    border-left: 5px solid black;
+    border-top: 5px solid black;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: lavender;
+}

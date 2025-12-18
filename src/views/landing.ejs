@@ -1,0 +1,41 @@
+<% if(errorMessage){%>
+  <div class="alert alert-danger" role="alert">
+      <%= errorMessage %>
+  </div>
+<% }%>
+
+<div class="row">
+    <div class="col-sm-12 col-md-6 col-lg-6">
+      <h1 class="display-2 fw-bold mt-5 text-white">A Comprehensive platform for reliable</h1>
+      <h3 class="animate__animated animate__fadeInLeft animation-color">job opportunities and internships</h3>
+      <p class="display-5 text-white">Get Discovered. Get Hired</p>
+      <span>
+        <a href="/jobs" class="btn btn-primary">I'm A Job Seeker</a>
+        <a href="" class="btn btn-secondary" id="recruiter-registeration">I'm A Recruiter</a>
+      </span>
+
+      <div class="register-form-modal animate__animated animate__slideInDown" id="register-form-modal" style="display: none;">
+        <span class="close-btn" id="close-btn"><i class="fa-solid fa-xmark" style="color: #ffffff;"></i></span>
+        <form action="/register" method="post">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control"   name="name" id="name">
+          <label for="email" class="form-label">Email Addres:-</label>
+          <input type="email" class="form-control" name="email" id="email">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" id="password">
+          <button type="submit" class="btn btn-success mt-3">Register</button>
+          <hr>
+          <p>Already registered? 
+            <span>
+              <a href="/login" class="btn btn-primary">Login</a>
+            </span>
+          </p>
+        </form>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-6">
+      <div class="img-box">
+        <!-- <img src="/images/home.jpg" class="img-fluid" alt="job-assistance-images"> -->
+      </div>
+    </div>
+</div>

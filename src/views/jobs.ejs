@@ -1,0 +1,37 @@
+
+<% if(locals.lastVisit){%>
+  <div class="alert alert-primary" role="alert">
+    Your Last visit was on: <%= locals.lastVisit %>
+  </div>
+<% }%>
+
+<% if (message) { %>
+  <div class="alert alert-warning"><%= message %></div>
+<% } %>
+
+
+<div class="card-container">
+  <% jobs.forEach(job=>{ %>
+    <div class="card me-5" style="width: 18rem;">
+     
+        <div class="card-body">
+          <h5 class="card-title fs-3"> <%= job.companyname %></h5>
+          <p class="card-text"> <%= job.jobcategory %> <span class="fs-4" style="color: #27a39d;"><%= job.jobdesignation %></span> </p>
+        </div>
+        <div class="card-body ">
+          <p class="card-text fw-bold"><%= job.joblocation %></p>
+          <p class="card-text fw-bold"><%= job.salary %>lpa</p>
+          <!-- need to update this layout, either target this element, create and add class -->
+           <%job.skillsrequired.forEach(skill=>{%>
+            <button class="btn btn-dark m-1">
+              <%= skill %> 
+            </button>
+           <% })%>
+           <button class="card-link btn btn-outline-success mt-4" style="width: 100%;">
+              <a href="/jobs/<%= job.id %>">View Details</a>
+           </button>
+         
+        </div>  
+    </div>
+  <%})%>
+</div>

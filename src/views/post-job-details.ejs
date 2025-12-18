@@ -1,0 +1,54 @@
+<% if(errorMessage){%>
+    <div class="alert alert-danger" role="alert">
+        <%= errorMessage %>
+    </div>
+<% }%>
+
+<div class="container">
+    
+    <div class="job-card">
+        <h1 class="text-center">Post a new Job</h1>
+        <form action="/jobs" method="post">
+            <label for="category"></label>
+            <select class="form-select mb-3" name="jobcategory" id="category">
+                <option selected>select category</option>
+                <option value="Tech">Tech</option>
+                <option value="Non Tech">Non Tech</option>
+            </select>
+            <select class="form-select mb-3" name="jobdesignation" id="jobdesignation">
+                <option selected>select designation</option>
+                <option value="HR">HR</option>
+                <option value="SDE">SDE</option>
+                <option value="MERN Stack Developer">MERN Stack Developer</option>
+                <option value="MEAN Stack Developer">MEAN Stack Developer</option>
+                <option value="Full Stack Developer">Full Stack Developer</option>
+            </select>
+            <label for="joblocation">Enter job Location</label>
+            <input type="text" name="joblocation" id="joblocation" class="form-control mb-3">
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="comapnyname">Company Name</span>
+                <input type="text" class="form-control" name="companyname" placeholder="Company Name">
+            </div>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" name="salary" placeholder="Enter Salary">
+                <span class="input-group-text">Total Positions</span>
+                <input type="number" class="form-control" name="numberofopenings" placeholder="total no of openings">
+            </div>
+            <div class="input-group mb-3">
+                <select class="form-select" name="skillsrequired" multiple size="4">
+                    <option selected>select skills required for this job</option>
+                    <option value="React">React</option>
+                    <option value="NodeJS">NodeJS</option>
+                    <option value="Angular">Angular</option>
+                    <option value="MongoDB">MongoDB</option>
+                    <option value="SQL">SQL</option>
+                    <option value="Express">Express</option>
+                    <option value="DSA">DSA</option>
+                </select>
+                <span class="input-group-text">Apply By</span>
+                <input type="date" class="form-control" name="jobposted">
+            </div>
+            <button type="submit" class="btn btn-success" style="width: 100%;">Submit</button>
+        </form>
+    </div>
+</div>
